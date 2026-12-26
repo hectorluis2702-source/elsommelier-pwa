@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Atlas del Sommelier" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://fonts.openmaptiles.org; img-src 'self' data: blob: https://s3.amazonaws.com https://server.arcgisonline.com https://*.tile.opentopomap.org; connect-src 'self' blob: https://fonts.openmaptiles.org https://s3.amazonaws.com https://server.arcgisonline.com https://*.tile.opentopomap.org https://a.tile.opentopomap.org https://b.tile.opentopomap.org https://c.tile.opentopomap.org; worker-src 'self' blob:; child-src blob:;" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://fonts.openmaptiles.org; img-src 'self' data: blob: https://s3.amazonaws.com https://server.arcgisonline.com https://*.tile.opentopomap.org; connect-src 'self' blob: https://fonts.openmaptiles.org https://s3.amazonaws.com https://elevation-tiles-prod.s3.amazonaws.com https://server.arcgisonline.com https://*.tile.opentopomap.org https://a.tile.opentopomap.org https://b.tile.opentopomap.org https://c.tile.opentopomap.org; worker-src 'self' blob:; child-src blob:;" />
   <title>Atlas del Sommelier · El Sommelier RD</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
@@ -42,7 +42,8 @@
         <li>Límites franceses: INAO, Licence Ouverte / Etalab 2.0, vía réplica comunitaria.</li>
         <li>AVA de Estados Unidos: UC Davis.</li>
         <li>Rioja y comunas italianas: límites municipales o compuestos, de lectura informativa.</li>
-        <li>Relieve: Mapzen / AWS Terrain Tiles. Satélite, atlas y papel: Esri. Topo: OpenTopoMap.</li>
+        <li>Relieve y curvas de nivel: Mapzen / AWS Terrain Tiles. Satélite, atlas y papel: Esri. Topo: OpenTopoMap.</li>
+        <li>Límites PDO europeos añadidos: Candiago et al. (2022), Scientific Data, licencia CC0. Son delimitaciones municipales de lectura geográfica.</li>
         <li>Cuando no hay un límite oficial con licencia abierta, el mapa dibuja un contorno esquemático.</li>
         <li>Las cifras marcadas por verificar siguen pendientes de contraste. El sello de confianza no cambia el tipo de contorno.</li>
       </ul>
@@ -53,7 +54,10 @@
 
   <div id="atlas-toast" hidden></div>
 
+  <script src="./data/limites.js"></script>
+  <script src="./vendor/maplibre-contour.min.js"></script>
   <script type="module" src="./app.js"></script>
+  <script src="./geo.js"></script>
   <script src="./shell.js"></script>
 </body>
 </html>

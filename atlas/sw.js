@@ -1,4 +1,4 @@
-const CACHE_NAME = "atlas-sommelier-v2";
+const CACHE_NAME = "atlas-sommelier-v3";
 const SHELL = [
   "./",
   "./index.html",
@@ -6,6 +6,9 @@ const SHELL = [
   "./map.css",
   "./atlas.css",
   "./shell.js",
+  "./geo.js",
+  "./data/limites.js",
+  "./vendor/maplibre-contour.min.js",
   "./manifest.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png",

@@ -37,6 +37,26 @@ PATCHES = [
         "Comunas / villages",
     ),
     (
+        'geometry:g0[w.id]??{type:"Polygon",coordinates:[Ym(w)]}',
+        'geometry:g0[w.id]??(window.ATLAS_LIMITES&&window.ATLAS_LIMITES[w.id])??{type:"Polygon",coordinates:[Ym(w)]}',
+    ),
+    (
+        'off:g0[w.id]?1:0',
+        'off:g0[w.id]||window.ATLAS_LIMITES&&window.ATLAS_LIMITES[w.id]?1:0',
+    ),
+    (
+        'function CT(a){return g0[a]&&_p[a]?_p[a]:{kind:"esquema",src:[]}}',
+        'function CT(a){return g0[a]&&_p[a]?_p[a]:window.ATLAS_META&&window.ATLAS_META[a]?window.ATLAS_META[a]:{kind:"esquema",src:[]}}',
+    ),
+    (
+        'u.current=F1;',
+        'u.current=F1;window.__atlasMap=F1;window.__atlasMaplibre=Dr;',
+    ),
+    (
+        '"raster-brightness-max":.86,"raster-saturation":-.15,"raster-contrast":.05',
+        '"raster-brightness-max":1,"raster-saturation":.08,"raster-contrast":.18',
+    ),
+    (
         'const UT="https://basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png";',
         'const UT="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}";',
     ),

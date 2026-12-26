@@ -4,7 +4,8 @@ Atlas mundial de regiones vinícolas de El Sommelier RD. Parte del artifact de C
 
 ## Qué incluye
 
-- Mapa MapLibre con satélite, atlas, topo, relieve y vista 3D
+- Mapa MapLibre con satélite nítido, atlas, topo, relieve, curvas de nivel y vista 3D
+- Límites PDO municipales para regiones europeas que antes eran esquemáticas
 - 149 lugares, fichas, favoritos, notas y comparador
 - Estudio con quiz y flashcards
 - Copia y carga del progreso en JSON

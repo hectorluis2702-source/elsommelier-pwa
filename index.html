@@ -1275,6 +1275,7 @@
       font-size: 0.58rem; color: var(--text-dim);
       letter-spacing: 0.1em; text-transform: uppercase; margin: 0;
     }
+    .map-top-bar a { pointer-events: auto; }
     .map-legend {
       position: absolute; bottom: 12px; left: 12px;
       background: rgba(18,18,18,0.92);
@@ -1434,6 +1435,11 @@
           <div class="icon">📚</div>
           <div class="label">Academia</div>
           <div class="desc">15 lecciones</div>
+        </div>
+        <div class="quick-card" onclick="location.href='./atlas/'">
+          <div class="icon">🗺️</div>
+          <div class="label">Atlas del Sommelier</div>
+          <div class="desc">Regiones y terroir</div>
         </div>
       </div>
 
@@ -1683,6 +1689,7 @@
       <div class="map-top-bar">
         <h2>Regiones Vinícolas del Mundo</h2>
         <p>Toca cualquier punto para explorar la región</p>
+        <p><a href="./atlas/" style="color:var(--gold);">Abrir el Atlas del Sommelier</a> · mapa, fichas, comparador y estudio</p>
       </div>
       <div id="wine-map"></div>
       <div class="map-legend">
@@ -2628,10 +2635,10 @@
       attributionControl: true
     });
 
-    // CartoDB Dark Matter — dark tile, gratuito, sin API key
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-      subdomains: 'abcd', maxZoom: 19
+    // Esri World Dark Gray — fondo oscuro sin clave
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+      attribution: 'Tiles &copy; Esri',
+      maxZoom: 16
     }).addTo(mapaObj);
 
     // Añadir todos los marcadores

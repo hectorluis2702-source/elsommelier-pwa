@@ -8,6 +8,12 @@
       "port": 3000
     },
     {
+      "name": "Atlas del Sommelier",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["serve", ".", "--listen", "3000", "--no-clipboard"],
+      "port": 3000
+    },
+    {
       "name": "Backend API — El Sommelier RD",
       "runtimeExecutable": "npx",
       "runtimeArgs": ["nodemon", "/tmp/elsommelier-backend/server.js"],

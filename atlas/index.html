@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#121212" />
+  <meta name="description" content="Atlas del Sommelier — mapa profesional de regiones vinícolas, fichas de terroir, comparador y estudio. El Sommelier RD." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Atlas del Sommelier" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://fonts.openmaptiles.org; img-src 'self' data: blob: https://s3.amazonaws.com https://server.arcgisonline.com https://*.tile.opentopomap.org; connect-src 'self' blob: https://fonts.openmaptiles.org https://s3.amazonaws.com https://server.arcgisonline.com https://*.tile.opentopomap.org https://a.tile.opentopomap.org https://b.tile.opentopomap.org https://c.tile.opentopomap.org; worker-src 'self' blob:; child-src blob:;" />
+  <title>Atlas del Sommelier · El Sommelier RD</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="icon" href="./icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./map.css" />
+  <link rel="stylesheet" href="./atlas.css" />
+</head>
+<body>
+  <div id="atlas-chrome">
+    <a class="atlas-home" href="../">El Sommelier RD</a>
+    <p class="atlas-kicker">Atlas mundial de regiones · uso educativo</p>
+    <div class="atlas-tools">
+      <button type="button" id="btn-about">Fuentes</button>
+      <button type="button" id="btn-export">Guardar copia</button>
+      <button type="button" id="btn-import">Cargar copia</button>
+      <button type="button" id="btn-install" hidden>Instalar</button>
+    </div>
+    <input id="import-file" type="file" accept="application/json,.json" hidden />
+  </div>
+
+  <div id="root"></div>
+
+  <dialog id="atlas-about">
+    <form method="dialog">
+      <h2>Atlas del Sommelier</h2>
+      <p>Herramienta de estudio de El Sommelier RD. Reúne 149 lugares, fichas de terroir, comparador y práctica. No sustituye un pliego de condiciones ni un plano catastral.</p>
+      <ul>
+        <li>Límites franceses: INAO, Licence Ouverte / Etalab 2.0, vía réplica comunitaria.</li>
+        <li>AVA de Estados Unidos: UC Davis.</li>
+        <li>Rioja y comunas italianas: límites municipales o compuestos, de lectura informativa.</li>
+        <li>Relieve: Mapzen / AWS Terrain Tiles. Satélite, atlas y papel: Esri. Topo: OpenTopoMap.</li>
+        <li>Cuando no hay un límite oficial con licencia abierta, el mapa dibuja un contorno esquemático.</li>
+        <li>Las cifras marcadas por verificar siguen pendientes de contraste. El sello de confianza no cambia el tipo de contorno.</li>
+      </ul>
+      <p>Contenido para mayores de edad. El progreso se guarda en este navegador; exporta una copia si cambias de dispositivo.</p>
+      <button value="close">Cerrar</button>
+    </form>
+  </dialog>
+
+  <div id="atlas-toast" hidden></div>
+
+  <script type="module" src="./app.js"></script>
+  <script src="./shell.js"></script>
+</body>
+</html>
